@@ -122,39 +122,48 @@
     .btn-primary {
       height: 44px;
       padding: 0 22px;
-      border: none;
+      border: 1px solid #162B20 !important;
       border-radius: 8px;
-      background-color: #1F3A2C;
-      color: #FFFFFF;
+      background: #1F3A2C !important;
+      background-color: #1F3A2C !important;
+      color: #FFFFFF !important;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      opacity: 1 !important;
+      visibility: visible !important;
       transition: background-color 0.2s ease;
     }
 
     .btn-primary:hover {
-      background-color: #162B20;
+      background: #162B20 !important;
+      background-color: #162B20 !important;
+      color: #FFFFFF !important;
     }
 
     .btn-secondary {
       height: 40px;
       padding: 0 18px;
       border-radius: 8px;
-      border: 1px solid #DFD9C5;
-      background-color: var(--card-white);
-      color: var(--charcoal);
+      border: 1px solid #C9C3B0 !important;
+      background: #FFFFFF !important;
+      background-color: #FFFFFF !important;
+      color: #2B2B2B !important;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      opacity: 1 !important;
+      visibility: visible !important;
       transition: background-color 0.2s ease;
     }
 
     .btn-secondary:hover {
-      background-color: var(--log-bg);
+      background: #F3EFE4 !important;
+      background-color: #F3EFE4 !important;
     }
 
     .monitor-grid {
@@ -463,7 +472,13 @@
         </div>
 
         <div>
-          <button type="button" class="btn-primary" id="connectBtn" onclick="connectStream()">
+          <button
+            type="button"
+            class="btn-primary"
+            id="connectBtn"
+            onclick="connectStream()"
+            style="background-color: #1F3A2C; color: #FFFFFF; border: 1px solid #162B20;"
+          >
             Hubungkan stream
           </button>
         </div>
