@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartPark Vision — Hutan Kota UNESA</title>
+  <style>
+    :root {
+      --bg: #0b120e;
+      --panel: #121d17;
+      --panel-2: #18271f;
+      --border: #253b2f;
+      --text: #ecf5ef;
+      --muted: #9ab0a3;
+      --accent: #22c55e;
+      --accent-2: #16a34a;
+      --warn: #eab308;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--warn);
+    }
+
+    .dot.online {
+      background: var(--accent);
+    }
+
+    .dot.offline {
+      background: var(--danger);
+    }
+
+    .grid-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #060907;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .video-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+    }
+
+    .video-placeholder {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #052e16;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-2);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #203429;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .stat-item .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stat-item .value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .activity-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .activity-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: var(--panel-2);
+    }
+
+    .msg-bar {
+      margin-top: 10px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>SmartPark Vision — Hutan Kota UNESA</h1>
+        <p id="backendInfo">Backend: belum terhubung</p>
+      </div>
+      <div class="status-pill">
+        <span id="statusDot" class="dot"></span>
+        <span id="statusText">Mengecek koneksi...</span>
+      </div>
+    </header>
+
+    <div class="grid-top">
+      <section class="card">
+        <h2>Live Camera Stream</h2>
+        <div class="video-box">
+          <img id="videoFeed" alt="Live Stream CCTV" />
+          <div id="videoPlaceholder" class="video-placeholder">
+            Stream belum aktif. Atur sumber kamera lalu klik <strong>Hubungkan stream</strong>.
+          </div>
+        </div>
+
+        <h2>Sumber video &amp; koneksi</h2>
+        <div class="form-row">
+          <div>
+            <label for="sourceType">Tipe Sumber</label>
+            <select id="sourceType">
+              <option value="ip">IP Camera / DroidCam / URL</option>
+              <option value="cctv">CCTV (RTSP)</option>
+              <option value="webcam">Webcam Lokal (0 / 1)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cameraSource">Alamat / IP / URL Kamera</label>
+            <input
+              id="cameraSource"
+              type="text"
+              placeholder="Contoh: http://192.168.1.10:4747/video atau 0"
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="locationZone">Zona / Lokasi Pemantauan</label>
+            <select id="locationZone">
+              <option value="Taman Kebugaran">Taman Kebugaran</option>
+              <option value="Hutan Kota UNESA">Hutan Kota UNESA</option>
+            </select>
+          </div>
+          <div>
+            <label for="currentActivityLabel">Aktivitas Terdeteksi</label>
+            <input
+              id="currentActivityLabel"
+              type="text"
+              value="Menunggu koneksi kamera..."
+              readonly
+            />
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button id="btnConnectCamera" class="btn-primary" type="button">Hubungkan stream</button>
+          <button id="btnSaveLocation" class="btn-secondary" type="button">Simpan lokasi</button>
+          <button id="btnRefreshNow" class="btn-secondary" type="button">Refresh data</button>
+        </div>
+        <div id="feedbackMsg" class="msg-bar"></div>
+      </section>
+
+      <section class="card">
+        <h2>Ringkasan &amp; Aktivitas Terkini</h2>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="label">Total Terdeteksi</div>
+            <div id="totalCount" class="value">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="label">Lokasi Aktif</div>
+            <div id="activeLocation" class="value" style="font-size: 1rem;">-</div>
+          </div>
+        </div>
+
+        <h2 style="margin-top: 6px;">Log aktivitas</h2>
+        <div id="activityLog" class="activity-list">
+          <div class="muted">Belum ada data aktivitas.</div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Tabel ringkasan per menit</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Waktu (Menit)</th>
+              <th>Lokasi</th>
+              <th>Jumlah Orang</th>
+              <th>Aktivitas Dominan / Rincian</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody">
+            <tr>
+              <td colspan="4" class="muted">Menunggu data ringkasan dari backend...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Ganti URL ini dengan URL HTTPS tunnel ke http://localhost:5000 (tanpa garis miring di akhir)
+    const BACKEND_URL = "https://ganti-dengan-url-tunnel-kamu.trycloudflare.com".replace(/\/+$/, "");
+
+    const statusDot = document.getElementById("statusDot");
+    const statusText = document.getElementById("statusText");
+    const backendInfo = document.getElementById("backendInfo");
+    const videoFeed = document.getElementById("videoFeed");
+    const videoPlaceholder = document.getElementById("videoPlaceholder");
+    const sourceTypeSelect = document.getElementById("sourceType");
+    const cameraSourceInput = document.getElementById("cameraSource");
+    const locationZoneSelect = document.getElementById("locationZone");
+    const currentActivityLabel = document.getElementById("currentActivityLabel");
+    const feedbackMsg = document.getElementById("feedbackMsg");
+    const totalCountEl = document.getElementById("totalCount");
+    const activeLocationEl = document.getElementById("activeLocation");
+    const activityLogEl = document.getElementById("activityLog");
+    const summaryTableBody = document.getElementById("summaryTableBody");
+
+    backendInfo.textContent = `Backend: ${BACKEND_URL}`;
+
+    const commonHeaders = {
+      "Content-Type": "application/json",
+      "ngrok-skip-browser-warning": "true"
+    };
+
+    function setFeedback(text, isError = false) {
+      feedbackMsg.textContent = text;
+      feedbackMsg.style.color = isError ? "#f87171" : "#9ab0a3";
+    }
+
+    function setOnlineStatus(online, label) {
+      statusDot.className = "dot " + (online ? "online" : "offline");
+      statusText.textContent = label;
+    }
+
+    function startVideoStream() {
+      const streamUrl = `${BACKEND_URL}/video?t=${Date.now()}`;
+      videoFeed.onload = () => {
+        videoFeed.style.display = "block";
+        videoPlaceholder.style.display = "none";
+      };
+      videoFeed.onerror = () => {
+        videoFeed.style.display = "none";
+        videoPlaceholder.style.display = "block";
+        videoPlaceholder.innerHTML =
+          "Gagal memuat <code>/video</code>. Pastikan <code>app.py</code>, kamera, dan tunnel HTTPS aktif.";
+      };
+      videoFeed.src = streamUrl;
+    }
+
+    async function checkHealth() {
+      try {
+        const res = await fetch(`${BACKEND_URL}/health`, {
+          headers: { "ngrok-skip-browser-warning": "true" }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        setOnlineStatus(true, data.camera_connected ? "Kamera Terhubung" : "Backend Terhubung");
+        if (data.location) {
+          activeLocationEl.textContent = data.location;
+          if ([...locationZoneSelect.options].some((o) => o.value === data.location)) {
+            locationZoneSelect.value = data.location;
+          }
+        }
+        if (data.camera_source && !cameraSourceInput.value) {
+          cameraSourceInput.value = data.camera_source;
+        }
+      } catch (err) {
+        setOnlineStatus(false, "Backend Terputus");
+      }
+    }
+
+    function renderActivityAndSummary(data) {
+      const total = data.total_people ?? (Array.isArray(data.people) ? data.people.length : 0);
+      totalCountEl.textContent = total;
+
+      if (data.activity) {
+        currentActivityLabel.value = data.score
+          ? `${data.activity} (${data.score}%)`
+          : data.activity;
+      }
+
+      if (data.location) {
+        activeLocationEl.textContent = data.location;
+      }
+
+      const logs = Array.isArray(data.logs) ? data.logs : [];
+      if (logs.length === 0) {
+        activityLogEl.innerHTML = `<div class="muted">Belum ada log aktivitas terbaru.</div>`;
+      } else {
+        activityLogEl.innerHTML = logs
+          .slice(0, 25)
+          .map((item) => {
+            if (typeof item === "string") {
+              return `<div class="activity-item"><span>${item}</span></div>`;
+            }
+            const time = item.timestamp || item.time || "-";
+            const desc = item.message || item.detail || item.activity || "Aktivitas";
+            return `
+              <div class="activity-item">
+                <span>${desc}</span>
+                <span class="muted">${time}</span>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      const rows = Array.isArray(data.per_minute) ? data.per_minute : [];
+      if (rows.length === 0) {
+        summaryTableBody.innerHTML = `
+          <tr>
+            <td colspan="4" class="muted">Belum ada data ringkasan per menit.</td>
+          </tr>
+        `;
+      } else {
+        summaryTableBody.innerHTML = rows
+          .map((r) => {
+            const minute = r.minute || "-";
+            const loc = r.location || data.location || "-";
+            const count = r.people_count ?? 0;
+            const detail = r.activities || "-";
+            return `
+              <tr>
+                <td>${minute}</td>
+                <td>${loc}</td>
+                <td>${count}</td>
+                <td>${detail}</td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    async function fetchActivity() {
+      try {
+        const res = await fetch(`${BACKEND_URL}/activity`, {
+          headers: { "ngrok-skip-browser-warning": "true" }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        renderActivityAndSummary(data);
+        setOnlineStatus(true, "Backend Terhubung");
+      } catch (err) {
+        setOnlineStatus(false, "Backend Terputus");
+      }
+    }
+
+    async function connectCamera() {
+      const source = cameraSourceInput.value.trim();
+      const source_type = sourceTypeSelect.value;
+      if (!source && source_type !== "webcam") {
+        setFeedback("Masukkan alamat / IP / URL kamera terlebih dahulu.", true);
+        return;
+      }
+      setFeedback("Menghubungkan kamera ke backend...");
+      try {
+        const res = await fetch(`${BACKEND_URL}/camera`, {
+          method: "POST",
+          headers: commonHeaders,
+          body: JSON.stringify({ source_type, source })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || data.message || `HTTP ${res.status}`);
+        }
+        setFeedback(data.message || "Sumber kamera diperbarui. Memulai stream...");
+        startVideoStream();
+        await fetchActivity();
+      } catch (err) {
+        setFeedback(`Gagal menghubungkan kamera: ${err.message}`, true);
+      }
+    }
+
+    async function saveLocation() {
+      const location = locationZoneSelect.value;
+      setFeedback("Menyimpan lokasi...");
+      try {
+        const res = await fetch(`${BACKEND_URL}/location`, {
+          method: "POST",
+          headers: commonHeaders,
+          body: JSON.stringify({ location })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || data.message || `HTTP ${res.status}`);
+        }
+        activeLocationEl.textContent = data.location || location;
+        setFeedback("Lokasi berhasil disimpan.");
+        await fetchActivity();
+      } catch (err) {
+        setFeedback(`Gagal menyimpan lokasi: ${err.message}`, true);
+      }
+    }
+
+    document.getElementById("btnConnectCamera").addEventListener("click", connectCamera);
+    document.getElementById("btnSaveLocation").addEventListener("click", saveLocation);
+    document.getElementById("btnRefreshNow").addEventListener("click", async () => {
+      await checkHealth();
+      await fetchActivity();
+      setFeedback("Data diperbarui.");
+    });
+
+    (async function init() {
+      await checkHealth();
+      await fetchActivity();
+      startVideoStream();
+      setInterval(async () => {
+        await checkHealth();
+        await fetchActivity();
+      }, 3000);
+    })();
+  </script>
+</body>
+</html>
