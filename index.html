@@ -129,6 +129,8 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: background-color 0.2s ease;
     }
 
@@ -146,6 +148,8 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: background-color 0.2s ease;
     }
 
@@ -299,9 +303,13 @@
 
     .form-grid {
       display: grid;
-      grid-template-columns: 240px 1fr auto;
-      gap: 16px;
+      grid-template-columns: 220px minmax(0, 1fr) auto;
+      gap: 14px;
       align-items: end;
+    }
+
+    .form-grid > div {
+      min-width: 0;
     }
 
     @media (max-width: 760px) {
